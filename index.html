@@ -1,191 +1,616 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102b50">
-<title>AKMU Digital Campus | University Management Platform</title>
+<title>AKMU Digital Campus</title>
+
 <style>
-:root{--navy:#102b50;--blue:#1769aa;--blue2:#eaf3fb;--ink:#172b43;--muted:#6b7b90;--line:#e4eaf1;--bg:#f4f7fb;--white:#fff;--green:#12845e;--red:#c24e4e;--shadow:0 12px 34px #102b500d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}.layout{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:258px;background:var(--navy);color:#fff;padding:20px 14px;overflow:auto;z-index:10;transition:.25s}.brand{display:flex;gap:11px;align-items:center;padding:5px 8px 20px;border-bottom:1px solid #ffffff20}.logo{height:42px;width:42px;border-radius:12px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:900}.brand b{display:block;letter-spacing:.5px}.brand small{font-size:10px;color:#b9cbe0}.nav-label{font-size:9px;letter-spacing:1.5px;color:#8fa8c4;margin:20px 10px 7px}.nav a{display:flex;gap:11px;align-items:center;padding:10px 12px;border-radius:9px;color:#d7e3f0;font-size:12px;margin:2px 0;cursor:pointer}.nav a:hover,.nav a.active{background:#ffffff1b;color:white}.nav a span{width:18px;text-align:center;font-size:15px}.side-foot{font-size:10px;color:#9db2ca;border-top:1px solid #ffffff20;margin-top:20px;padding:15px 10px}.main{margin-left:258px;min-height:100vh}.top{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:5}.top-left,.top-right{display:flex;align-items:center;gap:13px}.menu{display:none;border:0;background:none;font-size:22px;color:var(--navy)}.search{width:220px;border:1px solid var(--line);background:#fafcff;border-radius:9px;padding:9px 12px;outline:none}.avatar{height:34px;width:34px;border-radius:50%;background:#e2effc;color:var(--navy);display:grid;place-items:center;font-weight:800}.role-tag{font-size:10px;color:var(--blue);background:var(--blue2);padding:5px 9px;border-radius:20px;font-weight:800}.content{max-width:1500px;padding:26px 28px 50px;margin:auto}.welcome{background:linear-gradient(115deg,#102b50,#1769aa);border-radius:17px;color:#fff;padding:26px 28px;display:flex;justify-content:space-between;align-items:center;box-shadow:var(--shadow)}.welcome small{color:#c9dced;letter-spacing:1.5px;text-transform:uppercase;font-size:9px;font-weight:800}.welcome h1{font-size:25px;margin:6px 0}.welcome p{color:#d8e6f4;margin:0;font-size:12px}.welcome .today{border:1px solid #ffffff35;background:#ffffff15;border-radius:11px;padding:10px 14px;text-align:right;font-size:11px}.today b{display:block;font-size:14px}.head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 12px}.head h2{font-size:16px;margin:0}.muted{color:var(--muted);font-size:11px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.stat,.panel,.tile{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 12px #102b5006}.stat{padding:15px;display:flex;gap:11px;align-items:center}.stat-icon{height:39px;width:39px;background:var(--blue2);border-radius:11px;display:grid;place-items:center;font-size:18px}.stat small{display:block;color:var(--muted);font-size:10px}.stat b{font-size:19px}.columns{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}.panel{padding:17px}.panel h3{font-size:13px;margin:0}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.notice{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.notice:last-child{border:0}.nicon{width:33px;height:33px;border-radius:9px;background:#fff3df;display:grid;place-items:center}.notice b{font-size:11px;display:block}.notice small{font-size:10px;color:var(--muted)}.pill{display:inline-block;padding:3px 7px;border-radius:20px;background:#eaf7f0;color:var(--green);font-size:9px;font-weight:800}.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.tile{padding:15px;cursor:pointer;transition:.2s}.tile:hover{transform:translateY(-2px);border-color:#b8d2e9;box-shadow:var(--shadow)}.tile i{font-style:normal;font-size:20px;display:grid;place-items:center;width:38px;height:38px;background:var(--blue2);border-radius:10px;margin-bottom:9px}.tile b{display:block;font-size:11px}.tile small{color:var(--muted);font-size:10px}.page{display:none}.page.active{display:block}.btn{border:0;border-radius:9px;background:var(--navy);color:#fff;padding:9px 13px;font-size:11px;font-weight:700}.btn.secondary{background:#eaf2fa;color:var(--navy)}.btn.green{background:var(--green)}.btn.red{background:#fff0f0;color:var(--red)}.btnline{display:flex;gap:8px;flex-wrap:wrap}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field label{display:block;font-size:10px;color:var(--muted);font-weight:700;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff;outline:none;font-size:12px}.field textarea{min-height:85px;resize:vertical}.field.full{grid-column:1/-1}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;font-size:11px}.table th,.table td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);white-space:nowrap}.table th{color:var(--muted);font-weight:700;background:#fafcff}.empty{padding:24px;text-align:center;color:var(--muted);font-size:12px}.cards2{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.item{border:1px solid var(--line);border-radius:10px;padding:13px}.item b{font-size:12px}.item p{font-size:11px;color:var(--muted);margin:5px 0}.chatbox{display:grid;grid-template-columns:230px 1fr;min-height:340px;border:1px solid var(--line);border-radius:12px;overflow:hidden}.chatlist{background:#f8fafd;border-right:1px solid var(--line);padding:12px}.chatperson{padding:10px;border-radius:8px;font-size:11px;cursor:pointer}.chatperson.active{background:#e7f1fb}.chatarea{display:flex;flex-direction:column;padding:14px}.messages{flex:1;min-height:210px}.bubble{max-width:75%;padding:9px 12px;background:#eef4fa;border-radius:10px;margin:8px 0;font-size:11px}.bubble.mine{background:#dceeff;margin-left:auto}.chatinput{display:flex;gap:8px}.chatinput input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:11px}.modal{display:none;position:fixed;inset:0;background:#07182b99;z-index:30;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modalbox{width:min(620px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:16px;padding:22px;box-shadow:var(--shadow)}.modalbox h2{font-size:18px;margin:0 0 5px}.modalbox>p{font-size:11px;color:var(--muted);margin:0 0 17px}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.close{border:0;background:#eef2f7;border-radius:8px;width:30px;height:30px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.tab{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 12px;font-size:10px;cursor:pointer}.tab.active{background:var(--navy);color:white;border-color:var(--navy)}.callout{padding:12px;background:#fff8e8;border:1px solid #f1dfb7;border-radius:9px;color:#79591b;font-size:11px;margin:12px 0}.footer{text-align:center;color:#8b99aa;font-size:10px;margin-top:30px}
-@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.tools{grid-template-columns:repeat(3,1fr)}.columns{grid-template-columns:1fr}}
-@media(max-width:700px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main{margin:0}.menu{display:block}.top{padding:0 14px}.search{width:140px}.content{padding:18px 14px 40px}.welcome{padding:21px}.welcome h1{font-size:20px}.today{display:none}.tools{grid-template-columns:repeat(2,1fr)}.formgrid,.cards2{grid-template-columns:1fr}.chatbox{grid-template-columns:115px 1fr}.stats{gap:8px}.stat{padding:11px}.stat b{font-size:16px}}
-</style></head>
+:root {
+  --navy:#102b50;
+  --blue:#1769aa;
+  --light:#eef4fb;
+  --white:#ffffff;
+  --text:#243449;
+  --muted:#718096;
+  --green:#16845b;
+  --red:#c0392b;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,"Noto Sans Bengali",sans-serif;
+  background:var(--light);
+  color:var(--text);
+}
+header {
+  background:linear-gradient(120deg,#102b50,#1769aa);
+  color:white;
+  padding:22px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo { font-size:23px; font-weight:800; }
+.logo small { display:block; font-size:12px; font-weight:400; margin-top:5px; }
+header button { background:white; color:var(--navy); }
+button {
+  border:0;
+  padding:11px 17px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:700;
+  background:var(--blue);
+  color:white;
+}
+button:hover { opacity:.9; }
+.container { max-width:1100px; margin:30px auto; padding:0 16px; }
+.hero {
+  background:linear-gradient(120deg,#102b50,#1769aa);
+  color:white;
+  padding:35px;
+  border-radius:16px;
+  margin-bottom:22px;
+}
+.hero h1 { margin:0 0 10px; font-size:30px; }
+.hero p { line-height:1.7; margin:0; }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:18px;
+}
+.card {
+  background:white;
+  padding:22px;
+  border-radius:13px;
+  box-shadow:0 4px 18px #102b5010;
+  margin-bottom:18px;
+}
+.card h2,.card h3 { color:var(--navy); margin-top:0; }
+input,select {
+  width:100%;
+  padding:12px;
+  border:1px solid #d6dfeb;
+  border-radius:8px;
+  margin:7px 0 14px;
+  font-size:15px;
+  background:white;
+}
+label { font-size:14px; font-weight:700; }
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0 14px;
+}
+.full { grid-column:1/-1; }
+.hidden { display:none!important; }
+.muted { color:var(--muted); font-size:13px; line-height:1.6; }
+.status {
+  display:inline-block;
+  padding:7px 12px;
+  background:#fff2d6;
+  color:#8a5a00;
+  border-radius:20px;
+  font-size:13px;
+  font-weight:bold;
+}
+.notice {
+  padding:14px;
+  border-left:4px solid var(--blue);
+  background:#f5f9ff;
+  margin:12px 0;
+  border-radius:7px;
+}
+#message {
+  padding:12px;
+  border-radius:8px;
+  margin:12px 0;
+  display:none;
+  line-height:1.6;
+}
+.success { display:block!important; background:#e5f7ee; color:#126b46; }
+.error { display:block!important; background:#ffeded; color:#a52a2a; }
+footer {
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:22px;
+  margin-top:40px;
+  font-size:13px;
+}
+@media(max-width:600px) {
+  .form-grid { grid-template-columns:1fr; }
+  .full { grid-column:auto; }
+  .hero { padding:24px; }
+  .hero h1 { font-size:24px; }
+}
+</style>
+</head>
+
 <body>
-<div class="layout">
-<aside class="sidebar" id="sidebar">
- <div class="brand"><div class="logo">AK</div><div><b>AKMU DIGITAL</b><small>University Campus Platform</small></div></div>
- <div class="nav-label">OVERVIEW</div><nav class="nav">
-  <a class="active" data-page="dashboard"><span>⌂</span>Dashboard</a>
-  <a data-page="central"><span>◉</span>Central University Notices</a>
-  <a data-page="departments"><span>▦</span>Departments & Subjects</a>
-  <div class="nav-label">ACADEMIC SERVICES</div>
-  <a data-page="classroom"><span>▣</span>My Classroom</a>
-  <a data-page="routine"><span>▤</span>Class & Exam Routine</a>
-  <a data-page="resources"><span>▧</span>Documents & Resources</a>
-  <a data-page="attendance"><span>✓</span>Attendance & Results</a>
-  <a data-page="calendar"><span>▦</span>Academic Calendar</a>
-  <div class="nav-label">COMMUNICATION</div>
-  <a data-page="faculty"><span>♙</span>Faculty Directory</a>
-  <a data-page="chat"><span>✉</span>Faculty & Student Chat</a>
-  <a data-page="notices"><span>◈</span>Department Notices</a>
-  <div class="nav-label">MANAGEMENT</div>
-  <a data-page="people"><span>♧</span>People & Roles</a>
-  <a data-page="admin"><span>⚙</span>Admin Control Center</a>
- </nav><div class="side-foot">AKMU Digital Campus · Prototype v2.0<br>Independent platform concept</div>
-</aside>
-<main class="main">
-<header class="top"><div class="top-left"><button class="menu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button><span class="muted">AKMU / <b id="crumb">Dashboard</b></span></div><div class="top-right"><input class="search" placeholder="Search portal..." oninput="globalSearch(this.value)"><span class="role-tag" id="roleTag">GUEST PREVIEW</span><div class="avatar" id="avatar">G</div><button class="btn secondary" onclick="openProfile()">My Profile</button><button class="btn secondary" onclick="openAuth()">Sign in / Create account</button></div></header>
-<div class="content">
-<section class="page active" id="page-dashboard">
- <div class="welcome"><div><small>Anwer Khan Modern University</small><h1 id="welcomeTitle">One University. One Connected Campus.</h1><p id="welcomeSub">Academic services, communication and campus management in one place.</p></div><div class="today"><span id="day">Today</span><b id="date"></b></div></div>
- <div class="head"><h2>Platform overview</h2><span class="muted">Illustrative preview data</span></div>
- <div class="stats">
-  <div class="stat"><div class="stat-icon">🎓</div><div><small>Student & Staff Portals</small><b>All-in-one</b></div></div>
-  <div class="stat"><div class="stat-icon">📢</div><div><small>Notice Channels</small><b>Central + Dept.</b></div></div>
-  <div class="stat"><div class="stat-icon">📚</div><div><small>Classrooms</small><b>Subject-wise</b></div></div>
-  <div class="stat"><div class="stat-icon">🔐</div><div><small>Access Control</small><b>Role-based</b></div></div>
- </div>
- <div class="columns">
-  <div><div class="head"><h2>Central university announcements</h2><a class="muted" onclick="go('central')">View all →</a></div><div class="panel" id="dashNotices">
-   <div class="notice"><div class="nicon">📌</div><div><b>Welcome to AKMU Digital Campus</b><small>Platform introduction · Demo content</small></div></div>
-   <div class="notice"><div class="nicon">📅</div><div><b>Academic calendar and routine portal</b><small>Official information will be published by authorized offices</small></div></div>
-   <div class="notice"><div class="nicon">🔔</div><div><b>Department-specific updates</b><small>Students see notices relevant to their department and subjects</small></div></div>
-  </div></div>
-  <div><div class="head"><h2>Your role-based workspace</h2></div><div class="panel"><div class="item"><b>🎓 Student Portal</b><p>Personal classroom, subjects, documents, attendance, results and faculty messaging.</p></div><div class="item" style="margin-top:9px"><b>👨‍🏫 Faculty Portal</b><p>Manage subjects, classroom, notices, resources, attendance and student communication.</p></div><div class="item" style="margin-top:9px"><b>🏢 University Staff & Admin</b><p>Department, HR, accounts, registrar, examination and platform-wide management.</p></div></div></div>
- </div>
- <div class="head"><h2>Quick access</h2><span class="muted">Explore the platform modules</span></div>
- <div class="tools">
-  <div class="tile" onclick="go('classroom')"><i>🏫</i><b>My Classroom</b><small>Subjects, faculty, materials</small></div>
-  <div class="tile" onclick="go('faculty')"><i>👨‍🏫</i><b>Faculty Directory</b><small>Find faculty by department</small></div>
-  <div class="tile" onclick="go('chat')"><i>💬</i><b>Messaging</b><small>Student-faculty communication</small></div>
-  <div class="tile" onclick="go('resources')"><i>📁</i><b>Document Center</b><small>Academic forms and files</small></div>
-  <div class="tile" onclick="go('routine')"><i>🗓️</i><b>Routine & Exams</b><small>Class and exam schedules</small></div>
-  <div class="tile" onclick="go('notices')"><i>📣</i><b>Notice Center</b><small>Central and subject notices</small></div>
-  <div class="tile" onclick="go('attendance')"><i>📊</i><b>Results & Attendance</b><small>Academic progress</small></div>
-  <div class="tile" onclick="go('admin')"><i>🛡️</i><b>Management Center</b><small>Administration & governance</small></div>
- </div>
-</section>
 
-<section class="page" id="page-central"><div class="head"><h2>Central University Notice Board</h2><button class="btn" onclick="openPost('Central University Notice')">+ Publish notice</button></div><div class="panel"><div class="callout">Central notices are intended for all students, faculty and university personnel. Publishing requires an authorized role in the live system.</div><div id="centralList"><div class="notice"><div class="nicon">📌</div><div><b>Platform launch information</b><small>All university · Demo notice</small></div></div></div></div></section>
+<header>
+  <div class="logo">
+    AKMU DIGITAL CAMPUS
+    <small>Academic Management Platform</small>
+  </div>
+  <div>
+    <button id="logoutBtn" class="hidden" onclick="logout()">Logout</button>
+  </div>
+</header>
 
-<section class="page" id="page-departments"><div class="head"><h2>Departments, Programs & Subjects</h2><button class="btn" onclick="openPost('Add Department or Subject')">+ Add item</button></div><div class="panel"><p class="muted">Configure verified university departments, programs, batches, semesters, courses and assigned faculty. Sample structure below must be reviewed against official AKMU records.</p><div class="cards2" id="deptCards"></div></div></section>
+<div class="container">
 
-<section class="page" id="page-classroom"><div class="head"><h2>My Digital Classroom</h2><span class="pill">SUBJECT-WISE SPACE</span></div><div class="panel"><div class="callout">After verified enrollment, the live system automatically enrolls a student into their approved department, batch, semester and subject classrooms. Faculty assigned to a subject can access its teaching space.</div><div class="cards2"><div class="item"><b>📘 Subject Classroom</b><p>Lecture notes, slides, weekly topics, reading list and class updates.</p></div><div class="item"><b>📝 Assignments & Submissions</b><p>Upload work, view due dates, feedback, marks and submission history.</p></div><div class="item"><b>🧪 Lab & Project Space</b><p>Lab sheets, project groups, milestones and supervisor feedback.</p></div><div class="item"><b>📚 Discussion Forum</b><p>Subject discussions, Q&A, pinned answers and faculty moderation.</p></div><div class="item"><b>🎥 Class Resources</b><p>Lecture recordings and links, where authorized and available.</p></div><div class="item"><b>📈 Progress</b><p>Attendance, assessment scores and course progress overview.</p></div></div></div></section>
+  <section class="hero">
+    <h1>Welcome to AKMU Digital Campus</h1>
+    <p>একটি ডিজিটাল প্ল্যাটফর্মে শিক্ষার্থী, শিক্ষক ও বিশ্ববিদ্যালয়ের একাডেমিক কার্যক্রম পরিচালনা করুন।</p>
+  </section>
 
-<section class="page" id="page-routine"><div class="head"><h2>Class & Examination Management</h2></div><div class="cards2"><div class="panel"><h3>Class Routine</h3><p class="muted">Department, batch, section and semester schedules.</p><button class="btn secondary" onclick="showInfo('Class Routine','Authorized department staff can publish and revise approved timetables.')">Open schedule</button></div><div class="panel"><h3>Exam Routine & Seat Plan</h3><p class="muted">Midterm, final, lab and retake schedules with seat allocation.</p><button class="btn secondary" onclick="showInfo('Exam Management','Exam office can publish schedules, seat plans and controlled result releases.')">Open exam center</button></div><div class="panel"><h3>Academic Calendar</h3><p class="muted">Semester dates, registration windows, holidays and events.</p><button class="btn secondary" onclick="showInfo('Academic Calendar','Central admin and authorized offices maintain the university calendar.')">View calendar</button></div><div class="panel"><h3>Room & Resource Booking</h3><p class="muted">Classrooms, labs, seminar rooms and equipment requests.</p><button class="btn secondary" onclick="showInfo('Room Booking','Approved staff can reserve rooms and track availability.')">Manage rooms</button></div></div></section>
+  <div id="message"></div>
 
-<section class="page" id="page-resources"><div class="head"><h2>Document & Student Service Center</h2><button class="btn" onclick="showInfo('Document upload','In the live platform, secure uploads will be stored with private access, file validation and audit logs.')">Upload document</button></div><div class="panel"><div class="callout">Students can submit required documents through a secure private account. The university must configure the official checklist for each service and program.</div><div class="cards2"><div class="item"><b>🪪 Admission & Identity</b><p>Admission form, student ID evidence, photo and verified identity documents as required.</p></div><div class="item"><b>📄 Academic Records</b><p>Previous certificates, transcripts, equivalence and transfer documents.</p></div><div class="item"><b>💳 Finance & Scholarship</b><p>Payment receipts, scholarship applications, waivers and financial aid forms.</p></div><div class="item"><b>📝 Applications & Requests</b><p>Leave, bonafide certificate, transcript, recommendation and student service requests.</p></div><div class="item"><b>📚 Learning Resources</b><p>Books, PDFs, lecture slides, lab manuals and previous question papers.</p></div><div class="item"><b>🔒 Private Document Vault</b><p>Encrypted/private storage, access history, expiry and document status.</p></div></div></div></section>
+  <!-- AUTH SECTION -->
+  <section id="authSection">
+    <div class="grid">
 
-<section class="page" id="page-attendance"><div class="head"><h2>Attendance, Results & Academic Progress</h2></div><div class="cards2"><div class="panel"><h3>Attendance Tracker</h3><p class="muted">Course-wise attendance percentage, session history and alerts.</p></div><div class="panel"><h3>Results & Transcript</h3><p class="muted">Controlled result publication, semester GPA, CGPA and transcript requests.</p></div><div class="panel"><h3>Academic Advising</h3><p class="muted">Advisor assignment, probation alerts, course planning and appointments.</p></div><div class="panel"><h3>Graduation Progress</h3><p class="muted">Credit completion, prerequisites and graduation eligibility checklist.</p></div></div></section>
+      <div class="card">
+        <h2>Student Login</h2>
+        <p class="muted">আপনার নিবন্ধিত Email ও Password দিয়ে প্রবেশ করুন।</p>
 
-<section class="page" id="page-calendar"><div class="head"><h2>Academic Calendar & Events</h2><button class="btn" onclick="openPost('Calendar event')">+ Add event</button></div><div class="panel"><p class="muted">Semester milestones, registration, payment deadlines, holidays, examinations, convocation, club events and workshops.</p><div class="empty">Calendar integration will be activated with approved university dates.</div></div></section>
+        <form id="loginForm">
+          <label>Email Address</label>
+          <input id="loginEmail" type="email" required placeholder="your@email.com">
 
-<section class="page" id="page-faculty"><div class="head"><h2>Faculty & Department Directory</h2><button class="btn secondary" onclick="showInfo('Faculty directory','Only verified faculty profiles approved by the university will be listed. Students can filter by department and subject.')">Directory settings</button></div><div class="panel"><div class="field"><label>Filter by department</label><select id="facultyDept" onchange="filterFaculty()"><option value="">All departments</option></select></div><div class="tablewrap" style="margin-top:13px"><table class="table"><thead><tr><th>Faculty member</th><th>Department</th><th>Subject / Role</th><th>Profile</th></tr></thead><tbody id="facultyRows"><tr><td colspan="4" class="empty">Verified faculty profiles will appear here after setup.</td></tr></tbody></table></div></div></section>
+          <label>Password</label>
+          <input id="loginPassword" type="password" required placeholder="Password">
 
-<section class="page" id="page-chat"><div class="head"><h2>Faculty & Student Communication</h2><span class="pill">PRIVATE MESSAGING DESIGN</span></div><div class="panel"><div class="callout">Messaging access should follow enrollment, faculty assignment, university policy and moderation rules. This is a UI preview, not a connected chat service.</div><div class="chatbox"><div class="chatlist"><b style="font-size:11px">Conversations</b><div class="chatperson active">📘 Course faculty</div><div class="chatperson">👨‍🏫 Academic advisor</div><div class="chatperson">🏢 Student affairs</div></div><div class="chatarea"><div class="messages" id="messages"><div class="bubble">Welcome. Course-related messages can be exchanged here after account verification.</div></div><div class="chatinput"><input id="chatMsg" placeholder="Write a message (demo only)"><button class="btn" onclick="sendChat()">Send</button></div></div></div></div></section>
+          <button type="submit" style="width:100%">Login</button>
+        </form>
+      </div>
 
-<section class="page" id="page-notices"><div class="head"><h2>Department & Subject Notice Center</h2><button class="btn" onclick="openPost('Department / Subject Notice')">+ Create notice</button></div><div class="panel"><p class="muted">Faculty can publish to their assigned department, batch, semester, course or subject classroom. Students see notices matching their approved academic enrollment.</p><div class="tabs"><button class="tab active">My department</button><button class="tab">My subjects</button><button class="tab">All notices</button></div><div id="deptNoticeList"><div class="empty">No department notices in this preview. Sign in and connect the live data service to view relevant notices.</div></div></div></section>
+      <div class="card">
+        <h2>Student Registration</h2>
+        <p class="muted">নতুন Student Account তৈরি করুন। আপনার তথ্য যাচাইয়ের জন্য Admin-এর কাছে পাঠানো হবে।</p>
 
-<section class="page" id="page-people"><div class="head"><h2>People, Roles & University Offices</h2></div><div class="panel"><p class="muted">Distinct workspaces and permission sets for every university role.</p><div class="cards2" id="roleCards"></div></div></section>
+        <form id="signupForm">
+          <div class="form-grid">
 
-<section class="page" id="page-admin"><div class="head"><h2>Central Administration & Control Center</h2><span class="pill">SUPER ADMIN WORKSPACE</span></div><div class="callout">A live deployment must restrict this area to authorized administrators only. Never rely on front-end visibility as security; enforce every permission on the server and database.</div><div class="tools">
- <div class="tile" onclick="showInfo('User & Role Management','Approve accounts, assign roles, suspend access, manage permissions and review account verification.')"><i>👥</i><b>User & Role Management</b><small>Access and approvals</small></div>
- <div class="tile" onclick="showInfo('Academic Structure','Manage faculties, departments, programs, batches, semesters, subjects and faculty assignments.')"><i>🏛️</i><b>Academic Structure</b><small>Department configuration</small></div>
- <div class="tile" onclick="showInfo('Central Notice Control','Publish urgent notices to all or selected university audiences; schedule and archive notices.')"><i>📢</i><b>Central Notice Control</b><small>University-wide publishing</small></div>
- <div class="tile" onclick="showInfo('Document Workflow','Configure document checklists, service requests, review queues, approvals and retention.')"><i>🗂️</i><b>Document Workflow</b><small>Review and approvals</small></div>
- <div class="tile" onclick="showInfo('HR & Staff','Manage staff profiles, office assignments, leave, attendance and organizational hierarchy.')"><i>🧑‍💼</i><b>HR & Staff</b><small>Personnel management</small></div>
- <div class="tile" onclick="showInfo('Finance & Fees','Configure fee heads, invoices, receipts, scholarships, waivers and reconciliation with secure payment integration.')"><i>💳</i><b>Finance & Fees</b><small>Accounts operations</small></div>
- <div class="tile" onclick="showInfo('Examination Office','Manage exam registrations, schedules, seat plans, marks workflow and controlled result publication.')"><i>📝</i><b>Examination Office</b><small>Exam operations</small></div>
- <div class="tile" onclick="showInfo('Audit & Security','Review activity logs, access history, policy changes, backups, retention and security alerts.')"><i>🛡️</i><b>Audit & Security</b><small>Governance and safety</small></div>
- <div class="tile" onclick="showInfo('Modules & Integrations','Enable future modules, configure APIs, notifications, SSO, LMS, library and mobile app connections.')"><i>🧩</i><b>Modules & Integrations</b><small>Future expansion</small></div>
- <div class="tile" onclick="showInfo('Reports & Analytics','Dashboards for enrollment, academic progress, service requests, finances and operational KPIs.')"><i>📈</i><b>Reports & Analytics</b><small>Management insights</small></div>
- <div class="tile" onclick="showInfo('Support & Complaints','Manage helpdesk tickets, complaints, service-level targets, escalation and resolution history.')"><i>🎧</i><b>Helpdesk & Complaints</b><small>Student and staff support</small></div>
- <div class="tile" onclick="showInfo('System Settings','Manage branding, terms, privacy, data retention, backups, maintenance and feature flags.')"><i>⚙️</i><b>System Settings</b><small>Platform configuration</small></div>
- </div></section>
-<div class="footer">AKMU Digital Campus · Product concept and front-end prototype · Not an official university service</div>
-</div></main></div>
+            <div class="full">
+              <label>Student ID</label>
+              <input id="studentId" required placeholder="Example: 01-221-0012" pattern="[0-9]{2}-[0-9]{3}-[0-9]{4}">
+              <p class="muted">Student ID-এর ফরম্যাট: 01-221-0012</p>
+            </div>
 
+            <div class="full">
+              <label>Full Name</label>
+              <input id="fullName" required placeholder="Your full name">
+            </div>
 
-<div class="modal" id="profileModal"><div class="modalbox">
- <div class="modalhead"><div><h2>My Profile & Account Settings</h2><p>Each user can update their own profile information and profile picture.</p></div><button class="close" onclick="closeModal('profileModal')">✕</button></div>
- <div style="display:flex;align-items:center;gap:14px;margin:8px 0 18px">
-  <img id="profilePreview" alt="Profile picture preview" src="https://placehold.co/88x88/e2effc/102b50?text=Photo" style="width:78px;height:78px;border-radius:50%;object-fit:cover;border:3px solid #eaf2fa">
-  <div><b style="font-size:12px">Profile picture</b><p class="muted">Choose a JPG, PNG or WEBP image.</p><input type="file" accept="image/png,image/jpeg,image/webp" onchange="previewProfileImage(event)"></div>
- </div>
- <div class="formgrid">
-  <div class="field"><label>Full name</label><input id="profileName" placeholder="Your full name"></div>
-  <div class="field"><label>Mobile number</label><input id="profileMobile" placeholder="Your mobile number"></div>
-  <div class="field"><label>Email address</label><input id="profileEmail" type="email" placeholder="Your email"></div>
-  <div class="field"><label>Department / Office</label><input id="profileDepartment" placeholder="Verified department or office"></div>
-  <div class="field"><label>Program / Designation</label><input id="profileProgram" placeholder="Program, batch or designation"></div>
-  <div class="field"><label>Short bio</label><input id="profileBio" placeholder="A short introduction"></div>
-  <div class="field full"><label>Address (optional)</label><input id="profileAddress" placeholder="Your address"></div>
- </div>
- <div class="callout">Account holders may edit their own permitted contact and profile details. Student ID, employee ID, department enrollment, faculty assignments, official results and permissions must be verified and changed only through authorized university workflows. This preview does not save data to a server.</div>
- <button class="btn" onclick="saveProfilePreview()">Save profile (local preview)</button>
-</div></div>
+            <div class="full">
+              <label>Email Address</label>
+              <input id="email" type="email" required placeholder="your@email.com">
+            </div>
 
-<div class="modal" id="authModal"><div class="modalbox"><div class="modalhead"><div><h2>Join AKMU Digital Campus</h2><p>Choose the account type that matches your university role.</p></div><button class="close" onclick="closeModal('authModal')">✕</button></div>
-<div class="tabs"><button class="tab active" onclick="authTab('student',this)">Student account</button><button class="tab" onclick="authTab('faculty',this)">Faculty account</button><button class="tab" onclick="authTab('staff',this)">University staff</button><button class="tab" onclick="authTab('login',this)">Sign in</button></div>
-<div id="studentForm"><div class="formgrid">
-<div class="field"><label>Student ID *</label><input placeholder="Enter official student ID"></div><div class="field"><label>Student full name *</label><input placeholder="As per university record"></div>
-<div class="field"><label>Mobile number *</label><input placeholder="+8801XXXXXXXXX"></div><div class="field"><label>Department *</label><select><option value="">Select department</option><option>CSE</option><option>BBA</option><option>EEE</option><option>LLB</option><option>Pharmacy</option><option>Public Health</option><option>Other / To be configured</option></select></div>
-<div class="field"><label>Program / Batch</label><input placeholder="Program and batch"></div><div class="field"><label>Semester / Section</label><input placeholder="Semester and section"></div>
-<div class="field"><label>Create password *</label><input type="password" placeholder="Create a strong password"></div><div class="field"><label>Confirm password *</label><input type="password" placeholder="Confirm password"></div></div><div class="callout">Student accounts must be verified against official enrollment records before academic data and classrooms are unlocked.</div><button class="btn" onclick="demoSignup('Student')">Request student account</button></div>
-<div id="facultyForm" style="display:none"><div class="formgrid">
-<div class="field"><label>Faculty / Employee ID *</label><input placeholder="Official employee ID"></div><div class="field"><label>Full name *</label><input placeholder="Faculty name"></div><div class="field"><label>Official mobile / email *</label><input placeholder="University contact"></div><div class="field"><label>Department *</label><select><option>Select department</option><option>CSE</option><option>BBA</option><option>EEE</option><option>LLB</option><option>Pharmacy</option><option>Public Health</option></select></div><div class="field full"><label>Assigned subject(s)</label><input placeholder="Subject codes / names (verified by department)"></div><div class="field"><label>Create password *</label><input type="password" placeholder="Create password"></div><div class="field"><label>Confirm password *</label><input type="password" placeholder="Confirm password"></div></div><div class="callout">Faculty registration requires verification by the department or HR office. Subject classroom and notice permissions are granted only after assignment approval.</div><button class="btn" onclick="demoSignup('Faculty')">Request faculty account</button></div>
-<div id="staffForm" style="display:none"><div class="formgrid"><div class="field"><label>Employee ID *</label><input placeholder="Official employee ID"></div><div class="field"><label>Full name *</label><input placeholder="Full name"></div><div class="field"><label>Mobile / Official email *</label><input placeholder="Contact"></div><div class="field"><label>Office / Department *</label><select><option>Select office</option><option>Registrar</option><option>Examination Office</option><option>Accounts & Finance</option><option>HR & Administration</option><option>Student Affairs</option><option>IT Office</option><option>Library</option><option>Other</option></select></div><div class="field"><label>Designation</label><input placeholder="Job title / designation"></div><div class="field"><label>Create password *</label><input type="password" placeholder="Create password"></div></div><div class="callout">Office, designation and access permissions must be approved by authorized HR / administration.</div><button class="btn" onclick="demoSignup('University staff')">Request staff account</button></div>
-<div id="loginForm" style="display:none"><div class="formgrid"><div class="field full"><label>University ID / Registered mobile / email</label><input placeholder="Enter account identifier"></div><div class="field full"><label>Password</label><input type="password" placeholder="Password"></div></div><p class="muted">Live sign-in, password reset and multi-factor authentication require secure backend integration.</p><button class="btn" onclick="demoSignup('Sign-in')">Continue (preview)</button></div>
-</div></div>
-<div class="modal" id="postModal"><div class="modalbox"><div class="modalhead"><div><h2 id="postTitle">Create notice</h2><p>Preview form only. Publishing is disabled until authorization and backend are configured.</p></div><button class="close" onclick="closeModal('postModal')">✕</button></div><div class="formgrid"><div class="field full"><label>Notice title</label><input id="postName" placeholder="Enter title"></div><div class="field"><label>Audience</label><select><option>All university</option><option>Selected department</option><option>Selected batch / semester</option><option>Selected subject classroom</option><option>Faculty and staff</option></select></div><div class="field"><label>Notice type</label><select><option>General</option><option>Academic</option><option>Urgent</option><option>Examination</option><option>Administrative</option></select></div><div class="field full"><label>Notice details</label><textarea placeholder="Write notice details..."></textarea></div><div class="field full"><label>Attachment (future backend)</label><input type="file"></div></div><div class="callout">Only verified users with the correct notice permission can publish to selected audiences.</div><button class="btn" onclick="showInfo('Notice draft','This prototype does not publish or store notices. In production, the server checks the author role, audience scope and department/subject assignment.')">Save draft (preview)</button></div></div>
-<div class="modal" id="infoModal"><div class="modalbox"><div class="modalhead"><h2 id="infoTitle">Information</h2><button class="close" onclick="closeModal('infoModal')">✕</button></div><p id="infoText" style="font-size:13px;color:var(--muted)"></p><div class="callout">This is a front-end concept. Real accounts, database persistence, notifications and secure permissions are not active in this single HTML file.</div><button class="btn" onclick="closeModal('infoModal')">Close</button></div></div>
+            <div>
+              <label>Phone Number</label>
+              <input id="phone" type="tel" placeholder="01XXXXXXXXX">
+            </div>
+
+            <div>
+              <label>Department</label>
+              <select id="department" required>
+                <option value="">Select Department</option>
+                <option>CSE</option>
+                <option>EEE</option>
+                <option>Civil Engineering</option>
+                <option>Mechanical Engineering</option>
+                <option>Textile Engineering</option>
+                <option>Fashion Design & Apparel Merchandising</option>
+                <option>BBA</option>
+                <option>MBA</option>
+                <option>LLB</option>
+                <option>Public Health</option>
+                <option>Pharmacy</option>
+              </select>
+            </div>
+
+            <div>
+              <label>Batch</label>
+              <input id="batch" placeholder="Example: 221">
+            </div>
+
+            <div>
+              <label>Semester</label>
+              <select id="semester">
+                <option value="">Select Semester</option>
+                <option>1st Semester</option>
+                <option>2nd Semester</option>
+                <option>3rd Semester</option>
+                <option>4th Semester</option>
+                <option>5th Semester</option>
+                <option>6th Semester</option>
+                <option>7th Semester</option>
+                <option>8th Semester</option>
+                <option>9th Semester</option>
+                <option>10th Semester</option>
+                <option>11th Semester</option>
+                <option>12th Semester</option>
+              </select>
+            </div>
+
+            <div>
+              <label>Section</label>
+              <input id="section" placeholder="Example: A">
+            </div>
+
+            <div>
+              <label>Create Password</label>
+              <input id="password" type="password" minlength="8" required placeholder="Minimum 8 characters">
+            </div>
+
+            <div>
+              <label>Confirm Password</label>
+              <input id="confirmPassword" type="password" minlength="8" required placeholder="Confirm password">
+            </div>
+
+          </div>
+
+          <button type="submit" style="width:100%">Create Student Account</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboardSection" class="hidden">
+
+    <div class="card">
+      <h2>Student Dashboard</h2>
+      <p>Welcome, <strong id="welcomeName">Student</strong></p>
+      <span class="status" id="approvalStatus">Pending Approval</span>
+      <p class="muted">আপনার Student Account-এর তথ্য নিচে দেখুন।</p>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>My Profile</h3>
+        <p><strong>Student ID:</strong> <span id="profileStudentId">-</span></p>
+        <p><strong>Name:</strong> <span id="profileName">-</span></p>
+        <p><strong>Email:</strong> <span id="profileEmail">-</span></p>
+        <p><strong>Department:</strong> <span id="profileDepartment">-</span></p>
+        <p><strong>Batch:</strong> <span id="profileBatch">-</span></p>
+        <p><strong>Semester:</strong> <span id="profileSemester">-</span></p>
+        <p><strong>Section:</strong> <span id="profileSection">-</span></p>
+        <p><strong>Phone:</strong> <span id="profilePhone">-</span></p>
+      </div>
+
+      <div class="card">
+        <h3>Update Phone Number</h3>
+        <form id="profileForm">
+          <label>Phone Number</label>
+          <input id="updatePhone" type="tel" placeholder="Your phone number">
+          <button type="submit">Update Phone</button>
+        </form>
+        <p class="muted">এই পর্যায়ে শুধু Phone Number পরিবর্তন করা যাবে।</p>
+      </div>
+
+    </div>
+
+    <div class="card">
+      <h2>Central Notices</h2>
+      <div id="notices">
+        <p class="muted">Loading notices...</p>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="card">
+    <h3>About AKMU Digital Campus</h3>
+    <p class="muted">
+      AKMU Digital Campus একটি একাডেমিক ম্যানেজমেন্ট প্ল্যাটফর্ম।
+      এখানে Student Account, Academic Information এবং University Notice
+      ধাপে ধাপে যুক্ত করা হবে।
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  AKMU Digital Campus | Academic Management Platform
+  <br>© 2026 AKMU. All Rights Reserved.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-const depts=['CSE','EEE','Civil Engineering','Mechanical Engineering','Textile Engineering','Fashion Design & Apparel Merchandising','BBA','MBA','LLB','Public Health','Pharmacy'];
-const deptCards=document.getElementById('deptCards');
-depts.forEach(d=>{deptCards.innerHTML+=`<div class="item"><b>🏛️ ${d}</b><p>Programs, batches, semesters, courses and assigned faculty are configured by authorized academic administrators.</p><span class="pill">CONFIGURABLE</span></div>`});
-document.getElementById('roleCards').innerHTML=[
-['🎓','Student','Personal profile, classroom, subjects, assignments, documents, attendance, results, fees and student services.'],
-['👨‍🏫','Faculty / Lecturer','Assigned courses, classroom content, notices, attendance, assessments, advising and messaging.'],
-['🏢','Department Head / Coordinator','Department users, course allocation, schedules, faculty coordination and departmental reports.'],
-['📑','Registrar Office','Enrollment records, student status, certificates, academic records and official notices.'],
-['📝','Examination Controller','Exam schedules, seat plans, marks workflow, moderation and result publication.'],
-['💳','Accounts & Finance','Invoices, fees, payment reconciliation, waivers, scholarships and financial reports.'],
-['🧑‍💼','HR & Administration','Employee records, roles, office assignments, leave and internal administration.'],
-['📚','Librarian / Library Staff','Catalog, circulation, digital resources, fines and library notices.'],
-['🛠️','IT & Support Team','User support, access troubleshooting, device inventory and technical operations.'],
-['🛡️','Super Admin','Global configuration, permission governance, audit logs, security and system controls.']
-].map(x=>`<div class="item"><b>${x[0]} ${x[1]}</b><p>${x[2]}</p></div>`).join('');
-const fsel=document.getElementById('facultyDept');depts.forEach(d=>fsel.innerHTML+=`<option>${d}</option>`);
-function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+id).classList.add('active');document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.dataset.page===id));document.getElementById('crumb').textContent=id.replace(/^\w/,c=>c.toUpperCase());document.getElementById('sidebar').classList.remove('open');window.scrollTo(0,0)}
-document.querySelectorAll('.nav a[data-page]').forEach(a=>a.addEventListener('click',()=>go(a.dataset.page)));
-function openAuth(){document.getElementById('authModal').classList.add('show')}
-function closeModal(id){document.getElementById(id).classList.remove('show')}
-function authTab(which,el){['student','faculty','staff','login'].forEach(x=>document.getElementById(x+'Form').style.display=x===which?'block':'none');document.querySelectorAll('#authModal .tab').forEach(t=>t.classList.remove('active'));el.classList.add('active')}
-function demoSignup(type){showInfo(type+' request','This is a static HTML preview. No account has been created and no personal information has been sent or saved. A production build needs verified identity, secure authentication, password hashing, database storage and approval workflow.');}
-function openPost(title){document.getElementById('postTitle').textContent=title;document.getElementById('postModal').classList.add('show')}
-function showInfo(title,txt){document.getElementById('infoTitle').textContent=title;document.getElementById('infoText').textContent=txt;document.getElementById('infoModal').classList.add('show')}
-function sendChat(){let input=document.getElementById('chatMsg');if(!input.value.trim())return;let b=document.createElement('div');b.className='bubble mine';b.textContent=input.value;document.getElementById('messages').appendChild(b);input.value=''}
-function filterFaculty(){document.getElementById('facultyRows').innerHTML='<tr><td colspan="4" class="empty">No verified faculty directory data is connected yet for this filter.</td></tr>'}
-function globalSearch(q){if(!q.trim())return;let found=[...document.querySelectorAll('.tile')].find(t=>t.innerText.toLowerCase().includes(q.toLowerCase()));if(found)found.scrollIntoView({behavior:'smooth',block:'center'})}
+const SUPABASE_URL = 'https://nbwxsiqbzmbjbozukffm.supabase.co';
 
-let profileImageData = '';
-function openProfile(){document.getElementById('profileModal').classList.add('show')}
-function previewProfileImage(event){
- const file=event.target.files && event.target.files[0];
- if(!file) return;
- if(!['image/jpeg','image/png','image/webp'].includes(file.type)){showInfo('Unsupported image','Please choose a JPG, PNG or WEBP image.');return;}
- if(file.size>3*1024*1024){showInfo('Image too large','Please choose an image smaller than 3 MB.');return;}
- const reader=new FileReader();
- reader.onload=()=>{profileImageData=reader.result;document.getElementById('profilePreview').src=profileImageData;document.getElementById('avatar').textContent='✓';};
- reader.readAsDataURL(file);
-}
-function saveProfilePreview(){
- const name=document.getElementById('profileName').value.trim();
- if(name){document.getElementById('avatar').textContent=name.charAt(0).toUpperCase();document.getElementById('welcomeTitle').textContent='Welcome, '+name;}
- showInfo('Profile preview updated','Your changes are reflected in this browser preview only. To save them permanently across devices, connect the authenticated profile service and private image storage.');
- closeModal('profileModal');
+const SUPABASE_KEY = 'sb_publishable_y1HxyrNaDJiYwuotipsCdg_sM36BZUk';
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const authSection = document.getElementById('authSection');
+const dashboardSection = document.getElementById('dashboardSection');
+const logoutBtn = document.getElementById('logoutBtn');
+const messageBox = document.getElementById('message');
+
+function showMessage(message, type='success') {
+  messageBox.textContent = message;
+  messageBox.className = type;
+  messageBox.style.display = 'block';
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
-let now=new Date();document.getElementById('day').textContent=now.toLocaleDateString('en-US',{weekday:'long'});document.getElementById('date').textContent=now.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+function clearMessage() {
+  messageBox.textContent = '';
+  messageBox.className = '';
+  messageBox.style.display = 'none';
+}
+
+// STUDENT REGISTRATION
+document.getElementById('signupForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  clearMessage();
+
+  const studentId = document.getElementById('studentId').value.trim();
+  const fullName = document.getElementById('fullName').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const department = document.getElementById('department').value;
+  const batch = document.getElementById('batch').value.trim();
+  const semester = document.getElementById('semester').value;
+  const section = document.getElementById('section').value.trim();
+  const password = document.getElementById('password').value;
+  const confirmPassword = document.getElementById('confirmPassword').value;
+
+  if (!/^[0-9]{2}-[0-9]{3}-[0-9]{4}$/.test(studentId)) {
+    showMessage('Student ID সঠিক ফরম্যাটে লিখুন। যেমন: 01-221-0012', 'error');
+    return;
+  }
+
+  if (password.length < 8) {
+    showMessage('Password কমপক্ষে ৮ অক্ষরের হতে হবে।', 'error');
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    showMessage('দুইটি Password মিলছে না।', 'error');
+    return;
+  }
+
+  const button = this.querySelector('button[type="submit"]');
+  button.disabled = true;
+  button.textContent = 'Creating Account...';
+
+  try {
+    const {data,error} = await supabaseClient.auth.signUp({
+      email: email,
+      password: password,
+      options: {
+        emailRedirectTo: window.location.origin,
+        data: {
+          student_id: studentId,
+          full_name: fullName,
+          department: department,
+          batch: batch,
+          semester: semester,
+          section: section,
+          phone: phone
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    this.reset();
+
+    if (data.session) {
+      showMessage('Registration সফল হয়েছে। আপনার Account Approval-এর অপেক্ষায় আছে।');
+      await loadDashboard(data.user);
+    } else {
+      showMessage('Registration সফল হয়েছে। আপনার Email-এ Verification Link পাঠানো হয়েছে। Email Verify করে Login করুন।');
+    }
+
+  } catch(error) {
+    showMessage(error.message || 'Registration করা যায়নি। আবার চেষ্টা করুন।','error');
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Create Student Account';
+  }
+});
+
+// STUDENT LOGIN
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  clearMessage();
+
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+
+  const button = this.querySelector('button[type="submit"]');
+  button.disabled = true;
+  button.textContent = 'Logging in...';
+
+  try {
+    const {data,error} = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    showMessage('Login সফল হয়েছে।');
+    await loadDashboard(data.user);
+
+  } catch(error) {
+    showMessage(error.message || 'Login করা যায়নি।','error');
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Login';
+  }
+});
+
+// LOAD DASHBOARD
+async function loadDashboard(user) {
+  if (!user) return;
+
+  authSection.classList.add('hidden');
+  dashboardSection.classList.remove('hidden');
+  logoutBtn.classList.remove('hidden');
+
+  const {data:profile,error} = await supabaseClient
+    .from('profiles')
+    .select('*')
+    .eq('id',user.id)
+    .maybeSingle();
+
+  if (error) {
+    showMessage('Profile লোড করা যায়নি: '+error.message,'error');
+    return;
+  }
+
+  if (!profile) {
+    showMessage('আপনার Profile পাওয়া যায়নি। Admin-এর সাথে যোগাযোগ করুন।','error');
+    return;
+  }
+
+  document.getElementById('welcomeName').textContent = profile.full_name || 'Student';
+  document.getElementById('profileStudentId').textContent = profile.student_or_employee_id || '-';
+  document.getElementById('profileName').textContent = profile.full_name || '-';
+  document.getElementById('profileEmail').textContent = profile.email || user.email || '-';
+  document.getElementById('profileDepartment').textContent = profile.department || '-';
+  document.getElementById('profileBatch').textContent = profile.batch || '-';
+  document.getElementById('profileSemester').textContent = profile.semester || '-';
+  document.getElementById('profileSection').textContent = profile.section || '-';
+  document.getElementById('profilePhone').textContent = profile.phone || '-';
+  document.getElementById('updatePhone').value = profile.phone || '';
+
+  const status = profile.approval_status || 'pending';
+  const statusElement = document.getElementById('approvalStatus');
+
+  const statusLabels = {
+    pending:'Pending Approval',
+    approved:'Approved',
+    rejected:'Rejected'
+  };
+
+  statusElement.textContent = statusLabels[status] || status;
+
+  await loadNotices();
+}
+
+// UPDATE PROFILE PHONE
+document.getElementById('profileForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  clearMessage();
+
+  const {data:{user}} = await supabaseClient.auth.getUser();
+
+  if (!user) {
+    showMessage('আগে Login করুন।','error');
+    return;
+  }
+
+  const phone = document.getElementById('updatePhone').value.trim();
+
+  const {error} = await supabaseClient
+    .from('profiles')
+    .update({phone:phone})
+    .eq('id',user.id);
+
+  if (error) {
+    showMessage(error.message,'error');
+    return;
+  }
+
+  document.getElementById('profilePhone').textContent = phone || '-';
+  showMessage('Phone Number Update হয়েছে।');
+});
+
+// LOAD NOTICES
+async function loadNotices() {
+  const box = document.getElementById('notices');
+  box.innerHTML = '<p class="muted">Loading notices...</p>';
+
+  const {data,error} = await supabaseClient
+    .from('notices')
+    .select('title,content,created_at')
+    .order('created_at',{ascending:false})
+    .limit(20);
+
+  if (error) {
+    box.innerHTML = '<p class="muted">Notice লোড করা যায়নি।</p>';
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    box.innerHTML = '<p class="muted">এখনো কোনো Notice প্রকাশ করা হয়নি।</p>';
+    return;
+  }
+
+  box.innerHTML = '';
+
+  data.forEach(notice => {
+    const item = document.createElement('div');
+    item.className = 'notice';
+
+    const title = document.createElement('strong');
+    title.textContent = notice.title;
+
+    const content = document.createElement('p');
+    content.textContent = notice.content;
+
+    const date = document.createElement('small');
+    date.textContent = new Date(notice.created_at).toLocaleString();
+
+    item.append(title,content,date);
+    box.appendChild(item);
+  });
+}
+
+// LOGOUT
+async function logout() {
+  const {error} = await supabaseClient.auth.signOut();
+
+  if (error) {
+    showMessage(error.message,'error');
+    return;
+  }
+
+  dashboardSection.classList.add('hidden');
+  authSection.classList.remove('hidden');
+  logoutBtn.classList.add('hidden');
+  showMessage('আপনি সফলভাবে Logout করেছেন।');
+}
+
+// CHECK EXISTING SESSION
+async function checkSession() {
+  const {data:{session}} = await supabaseClient.auth.getSession();
+
+  if (session && session.user) {
+    await loadDashboard(session.user);
+  }
+}
+
+supabaseClient.auth.onAuthStateChange((event,session) => {
+  if (event === 'SIGNED_OUT') {
+    dashboardSection.classList.add('hidden');
+    authSection.classList.remove('hidden');
+    logoutBtn.classList.add('hidden');
+  }
+});
+
+checkSession();
 </script>
-</body></html>
+
+</body>
+</html>
